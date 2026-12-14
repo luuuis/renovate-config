@@ -5,6 +5,7 @@
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
   ],
+  "dependencyDashboardAutoclose": true,
   "labels": ["dependencies"],
   "automerge": true,
   "automergeStrategy": "squash",
