@@ -7,7 +7,7 @@
   ],
   "dependencyDashboardAutoclose": true,
   "labels": ["dependencies"],
-  "automerge": true,
+  "automerge": false,
   "automergeStrategy": "squash",
   "major": {
     "automerge": false
