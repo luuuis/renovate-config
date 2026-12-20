@@ -1,0 +1,56 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Home Assistant apps and integrations: Python follows Home Assistant's Python",
+  "extends": ["github>luuuis/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Dev Home Assistant image: always automerge",
+      "matchManagers": ["docker-compose"],
+      "automerge": true
+    },
+    {
+      "description": "Home Assistant versions are YYYY.M.patch: a new month's release (major/minor) needs a manual merge, bugfix releases (patch) automerge",
+      "matchPackageNames": [
+        "homeassistant",
+        "homeassistant/home-assistant",
+        "ghcr.io/home-assistant/home-assistant"
+      ],
+      "matchUpdateTypes": ["major", "minor"],
+      "automerge": false
+    },
+    {
+      "description": "Home Assistant bugfix releases (patch) always automerge",
+      "matchPackageNames": [
+        "homeassistant",
+        "homeassistant/home-assistant",
+        "ghcr.io/home-assistant/home-assistant"
+      ],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
+      "description": "pytest's version is set by pytest-homeassistant's exact pin; it moves when that package is updated",
+      "matchManagers": ["pep621"],
+      "matchPackageNames": ["pytest"],
+      "enabled": false
+    },
+    {
+      "description": "requires-python follows Home Assistant's Python, bumped by hand",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["requires-python"],
+      "enabled": false
+    },
+    {
+      "description": "Python itself (.python-version, .tool-versions, mise, Docker images, CI) follows Home Assistant's Python, bumped by hand",
+      "matchDepNames": ["python"],
+      "enabled": false
+    },
+    {
+      "description": "uv only runs the dev tooling: bump it once a month, together with the uv-pre-commit hook that pins the same version",
+      "matchManagers": ["asdf", "pre-commit"],
+      "matchPackageNames": ["uv", "astral-sh/uv-pre-commit"],
+      "groupName": "uv",
+      "schedule": ["* 0-8 1 * *"]
+    }
+  ]
+}
